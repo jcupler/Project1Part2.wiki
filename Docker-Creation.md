@@ -1,10 +1,3 @@
-CS 651 Project1 Part 2 Documentation:
-Joshua Cupler - vu8062
-Eric Chhun - 
-Joseph Dominguez - dg6578
-
-Website: 
-
 Setup steps:
 EC2 -> Instances -> Launch an Instance
 Choose Ubuntu on the Application & OS Image

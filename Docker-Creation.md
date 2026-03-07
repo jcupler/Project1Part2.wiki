@@ -4,7 +4,6 @@ Eric Chhun -
 Joseph Dominguez - dg6578
 
 Website: 
-Youtube:
 
 Setup steps:
 EC2 -> Instances -> Launch an Instance

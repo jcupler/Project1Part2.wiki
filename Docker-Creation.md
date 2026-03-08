@@ -2,51 +2,47 @@ Setup steps:
 EC2 -> Instances -> Launch an Instance
 
 Choose Ubuntu on the Application & OS Image
+<img width="1069" height="757" alt="image" src="https://github.com/user-attachments/assets/2624159d-94e3-4752-95f5-e5bd378cad38" />
 
-In Network settings, check the box to allow HTTP traffic from internet, and HTTPs 
+In Network settings, check the box to allow HTTP traffic from internet. Use the existing vockey keypair name.
 
-Use the existing vockey keypair name, then launch
+<img width="1089" height="808" alt="image" src="https://github.com/user-attachments/assets/dd68b895-1d1f-404c-8c40-fc7fe5419874" />
 
+Launch instance.
 
-Then you are going to want to ssh into the instance, using the public IPv4 address
+SSH into the EC2 instance via OpenSSH, PuTTy, or some other mechanism.
 
-I use windows so my process is as follows:
+Then run the following command to install docker:
+`sudo apt update -y && sudo apt install docker.io`
 
-In the canvas learner lab, I first download the .ppk file under "aws details"
+<img width="490" height="161" alt="image" src="https://github.com/user-attachments/assets/c62eaec8-805c-4d2c-b4ce-9b8a154535c4" />
 
-Then using putty, I copy & paste the public IPv4 into the Hostname
+Run the following to clone the repo.
+`git clone https://github.com/jcupler/Project1Part2.git`
 
-Then click "connection", I change seconds btwn keepalives to 30
+<img width="490" height="95" alt="image" src="https://github.com/user-attachments/assets/c571df7b-eeea-4819-a4d0-5c4fcc0161b6" />
 
-Then under "ssh", expand "auth", the click "credentials. Browse & Select Private Key file for auth (.ppk)
+`cd Project1Part2` (basically just navigate where the Dockerfile is)
 
-Then click open, then click accept on the window that pops up.
+<img width="247" height="16" alt="image" src="https://github.com/user-attachments/assets/b4c0ebef-2e43-4110-8df7-249197813557" />
 
+If using already built image (what the video assumes):
+`sudo docker load -i src/DockerContainer/app.tar.gz`
+`sudo docker run -p 80:80 -d app:latest`
 
-Then in the console window, enter ubuntu
+<img width="513" height="46" alt="image" src="https://github.com/user-attachments/assets/49a2026a-5df7-4ebe-b4f3-0be9728c725d" />
 
-Note: For the SSH instruction in the Lab's readme, it says ec2-user, but since we are using an Ubuntu image, ubuntu is the default username
+To build from scratch: 
+`docker build --no-cache=true -t app:latest .`
 
+<img width="617" height="308" alt="image" src="https://github.com/user-attachments/assets/a91233ca-0507-4fd6-85de-7c35b2594f8c" />
 
-Then run the following commands:
+From there, either run directly as show above, or save the image to /src/DockerContainer:
+`docker save app:latest | gzip > src/DockerContainer/app.tar.gz`
 
-sudo apt update -y
+Either way, you should be able to connect using the public IPv4 on port 80
 
-sudo apt install docker.io
-
-sudo apt install git
-
-git clone https://github.com/jcupler/Project1Part2.git
-
-cd Project1Part2 (basically just navigate where the Dockerfile is)
-
-sudo docker build -t part2 .
-
-sudo docker run -p 80:80 -d part2
-
-
-then you should be able to connect using the public IPv4 on port 80
-
+<img width="1917" height="1033" alt="image" src="https://github.com/user-attachments/assets/a6c25f80-e4e4-495d-bd8e-deabbac8b550" />
 
 
 

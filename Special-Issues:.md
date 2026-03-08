@@ -1,4 +1,5 @@
 PDF here:
+[Special Issues.pdf](https://github.com/user-attachments/files/25820406/Special.Issues.pdf)
 
 ## # Special Issue #1: What happens when an instance stops running?
 
